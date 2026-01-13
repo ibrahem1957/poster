@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warf Platform - Presentation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* إعدادات الخطوط والخلفية */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* تأثير التوهج الأزرق */
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.1);
+        }
+        /* أنيميشن النبض الهادئ */
+        .animate-pulse-slow {
+            animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.4; }
+        }
+        /* تأثير البطاقات عند التمرير */
+        .node-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(59, 130, 246, 0.4);
+            background-color: rgba(30, 41, 59, 0.9);
+        }
+        /* صندوق التقنيات */
+        .tech-icon-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            height: 120px; 
+        }
+        /* تحسين مظهر الشعارات */
+        .tech-logo {
+            max-height: 40px;
+            width: auto;
+            max-width: 80%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: filter 0.3s ease;
+        }
+        .tech-icon-box:hover .tech-logo {
+            filter: none;
+        }
+        .no-invert {
+            filter: none !important;
+        }
+        /* تنسيق النص التقني (NLP) */
+        .tech-text-icon {
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* تأثير اللمعان للنصوص */
+        .impact-text-small {
+            background: linear-gradient(to right, #fff 20%, #60a5fa 40%, #22d3ee 60%, #fff 80%);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        
+        /* تقليص المسافات بين الأقسام لجعلها أكثر تماسكاً */
+        .section-spacer {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        /* تحسين حرف الـ F وتنسيق العنوان */
+        .brand-text {
+            letter-spacing: 0.02em; /* تباعد بسيط لمنع الـ F من الالتصاق */
+            padding-right: 0.1em; /* مساحة إضافية لميلان حرف الـ F */
+        }
+    </style>
+</head>
+<body class="text-slate-100 overflow-x-hidden">
+
+    <!-- طبقات الخلفية الديناميكية -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#020617] via-[#0b1e4d] to-[#020617]"></div>
+        <div class="absolute top-[-5%] left-[-10%] width-[70%] height-[70%] bg-blue-600/10 rounded-full blur-[160px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[5%] right-[-10%] width-[60%] height-[60%] bg-cyan-500/10 rounded-full blur-[140px]"></div>
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-8 py-8 min-h-screen flex flex-col">
+        
+        <!-- الهيدر (العنوان الرئيسي) -->
+        <header class="text-center mb-12 space-y-4 pt-4">
+            <!-- تم تصغير الحجم وإصلاح حرف الـ F -->
+            <h1 class="text-6xl md:text-8xl font-black text-white italic uppercase leading-tight tracking-tight">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 brand-text">Warf</span> Platform
+            </h1>
+            <div class="h-1 w-24 bg-blue-500 mx-auto rounded-full opacity-40"></div>
+        </header>
+
+        <!-- قسم التحديات -->
+        <section class="section-spacer mb-4">
+            <div class="flex items-center gap-3 mb-6 border-l-4 border-red-500 pl-4">
+                <i data-lucide="alert-circle" class="text-red-500 w-8 h-8"></i>
+                <h2 class="text-3xl font-extrabold text-white uppercase italic tracking-wider">The Challenges</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- بطاقات المشكلات (تم تصغير الحشو) -->
+                <div class="bg-red-500/5 border border-red-500/10 p-6 rounded-[2rem] transition-all hover:bg-red-500/10 group">
+                    <div class="bg-red-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="clock" class="text-red-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Time Loss</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Wasted resources in manual summarization and repetitive documentation.</p>
+                </div>
+                <div class="bg-red-500/5 border border-red-500/10 p-6 rounded-[2rem] transition-all hover:bg-red-500/10 group">
+                    <div class="bg-red-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-alert" class="text-red-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Privacy Risks</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Uploading sensitive company data to public or insecure AI models.</p>
+                </div>
+                <div class="bg-red-500/5 border border-red-500/10 p-6 rounded-[2rem] transition-all hover:bg-red-500/10 group">
+                    <div class="bg-red-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="binary" class="text-red-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Context Gap</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">General AI models fail to understand specific company internal structures.</p>
+                </div>
+                <div class="bg-red-500/5 border border-red-500/10 p-6 rounded-[2rem] transition-all hover:bg-red-500/10 group">
+                    <div class="bg-red-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="help-circle" class="text-red-400 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Cognitive Overload</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Missing complex technical nuances or critical details during meetings.</p>
+                </div>
+            </div>
+
+            <!-- الفلسفة (أصغر وأكثر أناقة) -->
+            <div class="flex justify-center items-center gap-4 py-6 opacity-80">
+                <div class="h-[1px] w-12 bg-blue-500/30"></div>
+                <div class="text-center">
+                    <p class="text-[9px] font-bold text-blue-400/60 uppercase tracking-[0.3em] mb-1">The Warf Philosophy</p>
+                    <h2 class="text-xl md:text-2xl font-black italic impact-text-small">
+                        Employees change. Experience stays.
+                    </h2>
+                </div>
+                <div class="h-[1px] w-12 bg-blue-500/30"></div>
+            </div>
+        </section>
+
+        <!-- قسم ركائز النظام -->
+        <section class="section-spacer mb-4">
+            <div class="flex items-center gap-3 mb-6 border-l-4 border-blue-500 pl-4">
+                <i data-lucide="layout" class="text-blue-500 w-8 h-8"></i>
+                <h2 class="text-3xl font-extrabold text-white uppercase italic tracking-wider">Foundations</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="relative bg-slate-900/60 backdrop-blur-2xl border border-white/5 p-8 rounded-[2.5rem] hover:border-blue-500/30 transition-all duration-500 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-600/20 rounded-xl text-blue-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout-grid" class="w-8 h-8"></i>
+                        </div>
+                        <span class="text-[9px] font-mono text-blue-400 border border-blue-400/20 px-2 py-1 rounded-full uppercase tracking-widest">Central System</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white italic mb-2">Warf Core</h3>
+                    <p class="text-slate-300 text-base leading-relaxed">Processes decisions automatically and distributes tasks efficiently and securely.</p>
+                </div>
+
+                <div class="relative bg-slate-900/60 backdrop-blur-2xl border border-white/5 p-8 rounded-[2.5rem] hover:border-purple-500/30 transition-all duration-500 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-purple-600/20 rounded-xl text-purple-400 group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <span class="text-[9px] font-mono text-purple-400 border border-purple-400/20 px-2 py-1 rounded-full uppercase tracking-widest">Meeting Hub</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white italic mb-2">Warf Meeting</h3>
+                    <p class="text-slate-300 text-base leading-relaxed">Dedicated environment that recognizes attendees and converts sessions into actionable tasks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم محرك البيانات -->
+        <section class="section-spacer mb-4 relative">
+            <div class="absolute inset-0 bg-blue-500/5 rounded-[3rem] blur-2xl"></div>
+            <div class="relative bg-slate-900/60 backdrop-blur-3xl border border-white/5 p-10 rounded-[3rem] flex flex-col md:flex-row items-center gap-8">
+                <div class="bg-blue-600/20 p-6 rounded-[2.5rem] border border-blue-500/20 animate-pulse">
+                    <i data-lucide="server" class="text-blue-400 w-16 h-16"></i>
+                </div>
+                <div class="flex-1 space-y-4">
+                    <h2 class="text-3xl font-black text-white italic">The Data Hub (Company Dataset)</h2>
+                    <p class="text-slate-300 text-base font-light">
+                        The true strength of "Warf" lies in feeding Large Language Models (LLMs) with historical company data and internal policies. This ensures that outputs are:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Compliant with Company Policy
+                        </div>
+                        <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Accurate Task Terminology
+                        </div>
+                        <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Intelligent Person Allocation
+                        </div>
+                        <div class="flex items-center gap-2 text-cyan-400 text-sm font-bold">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> 100% Secure & Localized
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم سير العمل (الخطوات) -->
+        <section class="section-spacer mb-4 text-center">
+            <h2 class="text-4xl font-black text-white italic uppercase tracking-tighter mb-8">Automated Workflow</h2>
+            <div class="relative flex flex-col items-center">
+                <!-- المرحلة 1 -->
+                <div class="node-card relative w-full max-w-xl bg-slate-900/90 border border-white/10 p-6 rounded-3xl flex items-center gap-6 shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-600/20 text-blue-400">
+                        <i data-lucide="camera" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-lg font-bold text-white">Entry Portal</h3>
+                        <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest">Identity Verification</p>
+                    </div>
+                </div>
+                <div class="h-4 w-0.5 bg-gradient-to-b from-blue-500 to-purple-500"></div>
+
+                <!-- المرحلة 2 -->
+                <div class="node-card relative w-full max-w-xl bg-purple-900/20 border border-purple-500/30 p-6 rounded-3xl flex items-center gap-6 shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-purple-600/20 text-purple-400">
+                        <i data-lucide="mic" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-lg font-bold text-white italic">Warf Meeting Capture</h3>
+                        <p class="text-purple-300 text-[10px] font-bold uppercase tracking-widest">Session Recording</p>
+                    </div>
+                </div>
+                <div class="h-4 w-0.5 bg-gradient-to-b from-purple-500 to-cyan-500"></div>
+
+                <!-- المرحلة 3 (أصغر قليلاً) -->
+                <div class="node-card relative w-full max-w-xl bg-slate-900/90 border border-white/10 p-6 rounded-3xl flex items-center gap-6 shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-cyan-600/20 text-cyan-400">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-lg font-bold text-white">Transcription Engine</h3>
+                        <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-widest">Whisper AI Processing</p>
+                    </div>
+                </div>
+                <div class="h-4 w-0.5 bg-gradient-to-b from-cyan-500 to-green-500"></div>
+
+                <!-- المرحلة 4 (تلخيص) -->
+                <div class="node-card relative w-full max-w-xl bg-green-900/20 border border-green-500/20 p-6 rounded-3xl flex items-center gap-6 transition-all">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-green-600/20 text-green-400 glow-blue">
+                        <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="text-lg font-black text-white italic">Summarization</h3>
+                            <span class="text-[8px] font-mono px-2 py-0.5 rounded bg-green-500/20 border border-green-500/40 text-green-400 uppercase font-bold">Model 1</span>
+                        </div>
+                        <p class="text-slate-300 text-xs font-light">Simplifies complex discussions for clear understanding.</p>
+                    </div>
+                </div>
+                <div class="h-4 w-0.5 bg-gradient-to-b from-green-500 to-blue-500"></div>
+
+                <!-- المرحلة 5 (قرارات) -->
+                <div class="node-card relative w-full max-w-xl bg-blue-900/20 border border-blue-500/20 p-6 rounded-3xl flex items-center gap-6 transition-all">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center bg-blue-600/20 text-blue-400 glow-blue">
+                        <i data-lucide="brain" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="text-lg font-black text-white italic">Task Allocation</h3>
+                            <span class="text-[8px] font-mono px-2 py-0.5 rounded bg-blue-500/20 border border-blue-500/40 text-blue-400 uppercase font-bold">Model 2</span>
+                        </div>
+                        <p class="text-slate-300 text-xs font-light">Extracts official decisions and delegates tasks.</p>
+                    </div>
+                </div>
+                <div class="h-4 w-0.5 bg-gradient-to-b from-blue-500 to-indigo-500"></div>
+
+                <!-- المرحلة النهائية -->
+                <div class="node-card relative w-full max-w-xl bg-indigo-900/40 border border-indigo-500/30 p-6 rounded-3xl flex items-center gap-6 transition-all">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-indigo-600/20 text-indigo-400">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1 text-left">
+                        <h3 class="text-lg font-bold text-white uppercase">Warf Core Sync</h3>
+                        <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Final System Output</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التقنيات (أصغر وأقرب) -->
+        <section class="section-spacer border-t border-white/5 text-center mt-4">
+            <h2 class="text-3xl font-black text-white italic uppercase tracking-tighter mb-8">Core Tech Stack</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="tech-icon-box p-4 rounded-[2rem] flex flex-col items-center justify-center gap-3">
+                    <img src="https://elest.io/images/softwares/388/logo.png" alt="Ollama" class="tech-logo logo-ollama">
+                    <span class="text-[9px] font-black tracking-[0.2em] uppercase text-white">Ollama</span>
+                </div>
+                <div class="tech-icon-box p-4 rounded-[2rem] flex flex-col items-center justify-center gap-3">
+                    <div class="tech-text-icon">NLP</div>
+                    <span class="text-[9px] font-black tracking-[0.2em] uppercase text-white">Language Proc.</span>
+                </div>
+                <div class="tech-icon-box p-4 rounded-[2rem] flex flex-col items-center justify-center gap-3">
+                    <img src="https://static.djangoproject.com/img/logos/django-logo-negative.png" alt="Django" class="tech-logo no-invert logo-django">
+                    <span class="text-[9px] font-black tracking-[0.2em] uppercase text-white">Django</span>
+                </div>
+                <div class="tech-icon-box p-4 rounded-[2rem] flex flex-col items-center justify-center gap-3">
+                    <img src="https://www.drupal.org/files/project-images/n8n-color.png" alt="n8n" class="tech-logo no-invert">
+                    <span class="text-[9px] font-black tracking-[0.2em] uppercase text-white">n8n Engine</span>
+                </div>
+                <div class="tech-icon-box p-4 rounded-[2rem] flex flex-col items-center justify-center gap-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/SQLite370.svg/1200px-SQLite370.svg.png" alt="SQLite" class="tech-logo no-invert logo-sqlite">
+                    <span class="text-[9px] font-black tracking-[0.2em] uppercase text-white">SQLite DB</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- التذييل المبسط -->
+        <footer class="py-4 border-t border-white/5 opacity-40"></footer>
+    </div>
+
+    <script>
+        // تفعيل الأيقونات
+        lucide.createIcons();
+    </script>
+</body>
+</html>
